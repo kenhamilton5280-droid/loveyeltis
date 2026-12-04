@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Websites · Yeltis</title>
+<meta name="description" content="Home service websites with a lead-qualifying quiz that texts you every lead. A 9-page hometown site or a 50-page site covering your top 5 services and top 5 cities.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#1663D8"/>
+<path d="M9 16a7 7 0 1 1 2.6 5.4" fill="none" stroke="#57C4F5" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M14.6 14.3v3.4l3-1.7z" fill="#fff"/><circle cx="9" cy="16" r="2.3" fill="#fff"/></svg>Yeltis</a>
+    <nav class="links"><a href="websites.html" aria-current="page">Websites</a><a href="google-profile.html">Google Profile</a><a href="ads-social.html">Ads & Social</a><a href="contact.html">Contact</a></nav>
+    <a class="btn btn-blue top" href="contact.html">Book a call</a>
+  </div>
+</header>
+
+<style>
+.pgrid{display:grid;grid-template-columns:.95fr repeat(5,minmax(0,1fr));gap:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 14px;box-shadow:var(--shadow)}
+.pg-h{font-size:11px;font-weight:600;color:var(--body);text-align:center;padding-bottom:4px;white-space:nowrap;letter-spacing:-.01em}
+.pg-r{font-size:12.5px;font-weight:600;display:flex;align-items:center;padding-right:4px;line-height:1.2}
+.pg-cell{aspect-ratio:4/5;border-radius:6px;background:var(--card);border:1px solid color-mix(in srgb,var(--blue) 28%,var(--line));
+  box-shadow:0 4px 10px -6px rgba(7,27,51,.35);overflow:hidden;display:flex;flex-direction:column;gap:3px;padding-bottom:4px;
+  animation:pop .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+.pg-cell span{display:block;flex:none}
+.pc-nav{height:7px;background:#071B33;display:flex!important;align-items:center;gap:2px;padding:0 3px}
+.pc-nav b{width:5px;height:3px;border-radius:1px;background:#57C4F5;margin-right:auto}
+.pc-nav em{width:5px;height:1.5px;background:#7FA3C8}
+.pc-hero{height:36%;position:relative;overflow:hidden}
+.pc-hero.h0{background:linear-gradient(180deg,#9fd9f7,#57C4F5 60%,#3b8fd0)}
+.pc-hero.h1{background:linear-gradient(180deg,#B9E3FA,#7ec3ea 60%,#4a9bd6)}
+.pc-hero.h2{background:linear-gradient(180deg,#4b5f7d,#6c7f9c 55%,#8796ad)}
+.pc-hero.h3{background:linear-gradient(180deg,#a9dcf6,#6fb7e6 60%,#2f78c4)}
+.pc-hero.h4{background:linear-gradient(180deg,#cfe9fb,#93caf0 60%,#5a9fd8)}
+.pc-roof{position:absolute;left:22%;right:22%;bottom:34%;height:40%;background:#0E2E52;clip-path:polygon(50% 0,100% 75%,100% 100%,0 100%,0 75%)}
+.pc-house{position:absolute;left:28%;right:28%;bottom:0;height:36%;background:#F4F8FE}
+.pc-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:#4d8f3f}
+.pc-h{height:3px;width:72%;margin:2px 4px 0;border-radius:2px;background:var(--ink)}
+.pc-t{height:2px;width:84%;margin:0 4px;border-radius:2px;background:color-mix(in srgb,var(--body) 55%,transparent)}
+.pc-t.s{width:58%}
+.pc-btn{height:5px;width:36%;margin:1px 4px;border-radius:3px;background:var(--blue)}
+.pc-cards{display:grid!important;grid-template-columns:repeat(3,1fr);gap:2px;margin:auto 4px 0}
+.pc-cards u{height:7px;border-radius:2px;background:color-mix(in srgb,var(--blue) 14%,var(--card));border:1px solid color-mix(in srgb,var(--blue) 25%,var(--line))}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.9)}to{opacity:1;transform:none}}
+@media(max-width:520px){.pgrid{padding:12px 10px;gap:4px}.pg-h{font-size:9.5px;letter-spacing:-.02em}.pg-r{font-size:11px}}
+.tiers .card{display:flex;flex-direction:column}
+.tiers .tier-k{font-weight:600;color:var(--blue);font-size:15px}
+.tiers h3{font-size:26px;margin:6px 0 12px}
+.tiers .checks{margin-top:20px}
+.tiers .feat{border:2px solid var(--blue);box-shadow:var(--shadow)}
+.market{margin-top:36px;align-items:center}
+.market h3{font-size:24px;margin-bottom:12px}
+.market p{color:var(--body)}
+.flow{display:grid;gap:12px}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.qa small{display:block;color:var(--mute);font-size:13px;margin-bottom:6px}
+.qa .ans{display:flex;flex-wrap:wrap;gap:6px}
+.qa .ans span{padding:5px 11px;border-radius:20px;border:1px solid var(--line);font-size:14px}
+.qa .ans span.pick{background:var(--blue);color:#fff;border-color:var(--blue)}
+.arrow{text-align:center;color:var(--sky);font-size:22px;line-height:1}
+.sms{background:var(--navy);color:#fff;border-radius:16px;padding:16px 18px;font-size:15px}
+.sms small{color:var(--sky);display:block;margin-bottom:4px;font-size:13px}
+</style>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">SEO/AEO Optimized Websites That Qualify Leads</span>
+      <h1>A website that screens your leads before you pick up the phone.</h1>
+      <p class="lead">Most contractor sites end in a contact form that sends you "call me" and a phone number. Mine end in a short quiz that finds out what they need, where they are and how big the job is, then texts you the answers so you can call back while they are still deciding.</p>
+      <ul class="checks" style="margin-top:24px">
+        <li><strong>Qualifies every lead</strong> on the questions that matter to your trade</li>
+        <li><strong>Texts you the answers</strong> the moment they submit</li>
+        <li><strong>Takes about a minute</strong> for the homeowner, so more of them finish it</li>
+      </ul>
+      <div class="btns">
+        <a class="btn btn-blue" href="contact.html#websites">Get your free site review</a>
+        <a class="btn btn-line" href="#options">Compare the two builds</a>
+      </div>
+    </div>
+    <div class="flow" aria-label="Example of the quiz and the text it sends">
+      <div class="qa"><small>What do you need?</small><div class="ans"><span>Repair</span><span class="pick">Full replacement</span><span>Inspection</span></div></div>
+      <div class="qa"><small>Is this an insurance claim?</small><div class="ans"><span class="pick">Yes</span><span>No</span><span>Not sure</span></div></div>
+      <div class="qa"><small>When do you want it done?</small><div class="ans"><span class="pick">ASAP</span><span>This month</span><span>Just pricing</span></div></div>
+      <div class="arrow">&darr;</div>
+      <div class="sms"><small>Text to you, seconds later</small>New lead: full roof replacement, Southlake, insurance claim, wants it ASAP. Sarah, 817-555-0142.</div>
+      <p class="sample" style="margin-top:2px">Example quiz and text, with made-up details</p>
+    </div>
+  </div>
+</section>
+
+<section class="band paper" id="options">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Two builds</span>
+      <h2>Win your hometown, or cover your whole service area.</h2>
+    </div>
+    <div class="grid2 tiers">
+      <div class="card">
+        <span class="tier-k">Hometown Site</span>
+        <h3>9 pages</h3>
+        <p>Built to win your hometown for the service you most want to sell. The right size for a company that wants to own one market before expanding.</p>
+        <ul class="checks">
+          <li>Optimized for your hometown and primary service</li>
+          <li>Lead-qualifying quiz on the contact page</li>
+          <li>Every lead texted to you for a fast callback</li>
+          <li>Mobile-first and fast to load</li>
+          <li>Reviews, service area and project photos built in</li>
+        </ul>
+      </div>
+      <div class="card feat">
+        <span class="tier-k">Market Site</span>
+        <h3>50 pages</h3>
+        <p>Built for reach. A page for each of your top 5 services in each of your top 5 cities, so you show up for "roof repair in Keller" and not just your town name.</p>
+        <ul class="checks">
+          <li>Everything in the Hometown Site</li>
+          <li><strong>Booking Agent:</strong> a chat assistant trained on your business that talks homeowners through their job and moves them to your quiz to get on the schedule</li>
+          <li>Pages for your top 5 services across your top 5 cities</li>
+          <li>Structured for AI search answers (AEO) as well as Google</li>
+          <li>Schema and FAQ content on every page</li>
+          <li>Internal links that tie your services and towns together</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid2 market">
+      <div>
+        <h3>What 50 pages looks like</h3>
+        <p>One page for every service in every town you work. A homeowner searching "storm damage Bedford" lands on a page about exactly that, not your homepage, and AI search tools get a clear answer about what you do and where.</p>
+      </div>
+      <div><div class="pgrid" role="img" aria-label="Example 50-page site map: five services across five cities"><div class="pg-c"></div><div class="pg-h">Southlake</div><div class="pg-h">Keller</div><div class="pg-h">Grapevine</div><div class="pg-h">Colleyville</div><div class="pg-h">Bedford</div><div class="pg-r">New roof</div><div class="pg-cell" style="--d:0ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h0"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:35ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h0"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:70ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h0"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:105ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h0"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:140ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h0"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-r">Roof repair</div><div class="pg-cell" style="--d:175ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h1"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:210ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h1"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:245ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h1"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:280ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h1"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:315ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h1"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-r">Storm damage</div><div class="pg-cell" style="--d:350ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h2"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:385ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h2"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:420ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h2"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:455ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h2"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:490ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h2"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-r">Gutters</div><div class="pg-cell" style="--d:525ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h3"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:560ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h3"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:595ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h3"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:630ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h3"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:665ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h3"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-r">Siding</div><div class="pg-cell" style="--d:700ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h4"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:735ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h4"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:770ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h4"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:805ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h4"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:840ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h4"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div></div>
+        <p class="sample">Example: a 50-page site for a roofer, five services in five towns</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><span class="kicker">Questions</span><h2>Before you ask</h2></div>
+    <div class="faq">
+      <details><summary>What is AEO?</summary><p>Answer Engine Optimization. More homeowners now ask ChatGPT, Google's AI answers and voice assistants who to hire. AEO means structuring your pages so those tools can read them, understand exactly what you do and where, and quote you. The Market Site is built for it.</p></details>
+      <details><summary>What is the Booking Agent?</summary><p>A chat assistant on your site that knows your business: your services, the towns you cover, how your process works and the questions homeowners ask most. Someone can describe their job at 9pm, get straight answers, and the agent walks them to your quiz so they land on your schedule instead of on a competitor's site. You decide what it can and cannot discuss, like whether it gives price ranges, and anything it cannot answer gets passed to you. It comes with the Market Site.</p></details>
+      <details><summary>Which build is right for me?</summary><p>If most of your work comes from one town and one service, start with the Hometown Site. If you work across several cities, or sell several services you want found separately, the Market Site gives you a page for each combination.</p></details>
+      <details><summary>Do you guarantee rankings?</summary><p>No, and be careful of anyone who does. I build the site the way Google and AI tools need to see it and make sure every lead that does come in is captured and qualified. Where you land depends on your market and your competition.</p></details>
+      <details><summary>What questions does the quiz ask?</summary><p>We set them together for your trade. A roofer might ask about insurance claims and roof age. An HVAC company might ask about system age and whether it is down right now. The goal is the three or four answers that tell you whether to drop everything and call.</p></details>
+    </div>
+  </div>
+</section>
+<section class="band dark cta">
+  <div class="wrap">
+    <h2>See what you are leaving on the table.</h2>
+    <p class="lead">Tell me your trade and your town. Before we talk, I will look at your website, your Google profile and who is beating you in your area, and walk you through it on the call.</p>
+    <div class="btns">
+      <a class="btn btn-blue" href="contact.html#websites">Get your free review</a>
+      <a class="btn btn-line" href="https://cal.com/ken-hamilton-oyie6x/30min">Book a call now</a>
+    </div>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#1663D8"/>
+<path d="M9 16a7 7 0 1 1 2.6 5.4" fill="none" stroke="#57C4F5" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M14.6 14.3v3.4l3-1.7z" fill="#fff"/><circle cx="9" cy="16" r="2.3" fill="#fff"/></svg>Yeltis</a>
+        <p>Websites, Google profiles, ads and social for high-ticket home service companies.</p>
+      </div>
+      <div class="foot-links">
+        <a href="websites.html">Websites</a>
+        <a href="google-profile.html">Google Profile</a>
+        <a href="ads-social.html">Ads &amp; Social</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://cal.com/ken-hamilton-oyie6x/30min">Book a call</a>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>&copy; 2026 Yeltis &middot; Grapevine, Texas</span>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
