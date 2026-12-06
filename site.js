@@ -68,3 +68,36 @@
     show(0);
   }
 }
+
+{
+  /* sample report: click a page to see it full size */
+  const pages = Array.from(document.querySelectorAll('[data-zoom]'));
+  if (pages.length) {
+    const d = document.createElement('dialog');
+    d.className = 'zoom';
+    d.innerHTML = '<img alt=""><button type="button" class="x" aria-label="Close">&times;</button>' +
+      '<div class="znav"><button type="button" class="zp" aria-label="Previous page">&lsaquo;</button><span></span>' +
+      '<button type="button" class="zn" aria-label="Next page">&rsaquo;</button></div>';
+    document.body.appendChild(d);
+    const img = d.querySelector('img');
+    const label = d.querySelector('.znav span');
+    let cur = 0;
+    const open = (k) => {
+      cur = (k + pages.length) % pages.length;
+      const b = pages[cur];
+      img.src = b.dataset.zoom;
+      img.alt = b.querySelector('img').alt;
+      label.textContent = 'Page ' + (cur + 1) + ' of ' + pages.length;
+      if (!d.open) d.showModal();
+    };
+    pages.forEach((b, k) => b.addEventListener('click', () => open(k)));
+    d.querySelector('.x').addEventListener('click', () => d.close());
+    d.querySelector('.zp').addEventListener('click', () => open(cur - 1));
+    d.querySelector('.zn').addEventListener('click', () => open(cur + 1));
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    d.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') open(cur + 1);
+      if (e.key === 'ArrowLeft') open(cur - 1);
+    });
+  }
+}
