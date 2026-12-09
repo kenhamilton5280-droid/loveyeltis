@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packages · Yeltis</title>
+<meta name="description" content="Three packages for home service companies: Hometown, Market and Market plus Ads. Websites built to be found on Google and by AI, Google profile management, social posts and Meta ads.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#1663D8"/>
+<path d="M9 16a7 7 0 1 1 2.6 5.4" fill="none" stroke="#57C4F5" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M14.6 14.3v3.4l3-1.7z" fill="#fff"/><circle cx="9" cy="16" r="2.3" fill="#fff"/></svg>Yeltis</a>
+    <nav class="links"><a href="websites.html">Websites</a><a href="google-profile.html">Google Profile</a><a href="ads-social.html">Ads & Social</a><a href="packages.html" aria-current="page">Packages</a><a href="contact.html">Contact</a></nav>
+    <a class="btn btn-blue top" href="contact.html">Book a call</a>
+  </div>
+</header>
+
+<style>
+.pk-hero .wrap{max-width:880px}
+.pkgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.pkg{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 26px;display:flex;flex-direction:column;position:relative}
+.pkg.rec{border:2px solid var(--blue);box-shadow:var(--shadow)}
+.pkg .badge{position:absolute;top:-13px;left:24px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;padding:4px 12px;border-radius:20px}
+.pkg .lvl{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.pkg h3{font-size:25px;margin:6px 0 8px}
+.pkg .tagline{color:var(--body);margin:0 0 18px;min-height:3em}
+.pkg .plus{font-weight:700;color:var(--ink);margin:0 0 10px;font-size:15px}
+.pkg .checks{margin-bottom:24px}
+.pkg .checks li{margin:9px 0}
+.pkg .adnote{font-size:13.5px;color:var(--mute);margin:-12px 0 20px}
+.pkg .btn{margin-top:auto;text-align:center}
+.addons{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.addon{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.addon .lbl{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0F49A6;background:#EAF3FE;padding:3px 10px;border-radius:20px}
+.addon h3{font-size:23px;margin:10px 0 6px}
+.addon p{color:var(--body);margin:0 0 14px}
+.cmp-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.cmp{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+.cmp th,.cmp td{padding:12px 16px;border-top:1px solid var(--line);text-align:center}
+.cmp thead th{border-top:0;font-size:15px;color:var(--ink);padding-top:18px}
+.cmp thead th small{display:block;color:var(--blue);font-weight:600;font-size:12.5px}
+.cmp th[scope=row]{text-align:left;font-weight:500;color:var(--body)}
+.cmp .mid{background:color-mix(in srgb,var(--blue) 6%,transparent)}
+.cmp .yes{color:#16A34A;font-size:18px;font-weight:700}
+.cmp .no{color:#CBD5E1;font-size:15px}
+.cmp .txt{font-weight:600;color:var(--ink)}
+.gtk{columns:2;column-gap:40px}
+.gtk li{break-inside:avoid;margin:0 0 12px}
+@media(max-width:980px){.pkgs{grid-template-columns:1fr;max-width:560px}.pkg .tagline{min-height:0}}
+@media(max-width:760px){.addons{grid-template-columns:1fr}.gtk{columns:1}.cmp{font-size:13.5px;min-width:0;table-layout:fixed}.cmp th,.cmp td{padding:10px 6px}.cmp th[scope=row]{padding-left:12px}.cmp thead th:first-child{width:40%}.cmp thead th{font-size:12.5px;line-height:1.25;padding-left:3px;padding-right:3px}.cmp thead th small{font-size:11px}.cmp .txt{font-size:12.5px}}
+</style>
+<section class="hero pk-hero">
+  <div class="wrap">
+    <span class="kicker">Packages</span>
+    <h1>Three packages. Everything in one monthly plan.</h1>
+    <p class="lead">The website, the Google profile and the marketing that win big-ticket jobs for roofing, HVAC, solar, remodeling, painting and other home service companies. Every site is built to be found on Google and by AI like ChatGPT, Gemini and Claude.</p>
+    <div class="btns">
+      <a class="btn btn-blue" href="contact.html">Get your free review</a>
+      <a class="btn btn-line" href="#compare">Compare packages</a>
+    </div>
+  </div>
+</section>
+
+<section class="band paper" id="packages">
+  <div class="wrap">
+    <div class="pkgs">
+      <div class="pkg">
+        <span class="lvl">Level 1</span>
+        <h3>Hometown</h3>
+        <p class="tagline">Get found and trusted in your home town.</p>
+        <ul class="checks">
+          <li><strong>Hometown Site:</strong> about 14 pages, one per service</li>
+          <li><strong>AI Discoverability:</strong> built to be found by ChatGPT, Gemini and Claude</li>
+          <li>Lead-qualifying quiz and instant lead alerts</li>
+          <li><strong>Google Reviews:</strong> more reviews, every one answered</li>
+          <li><strong>Google Profile Management:</strong> kept active with posts and photos</li>
+          <li>Hosting, updates and security included</li>
+        </ul>
+        <a class="btn btn-line" href="https://cal.com/ken-hamilton-oyie6x/30min">Book a call for pricing</a>
+      </div>
+      <div class="pkg rec">
+        <span class="badge">RECOMMENDED</span>
+        <span class="lvl">Level 2</span>
+        <h3>Market</h3>
+        <p class="tagline">Show up in every town you serve, not just your own.</p>
+        <p class="plus">Everything in Hometown, plus:</p>
+        <ul class="checks">
+          <li><strong>Market Site:</strong> about 50 pages for your top 5 services in your top 5 towns</li>
+          <li><strong>Ongoing SEO:</strong> new pages, content and fixes every month</li>
+          <li><strong>More AI Discoverability:</strong> answers on every page for AI to quote</li>
+          <li>Social media posts on Facebook, Instagram, X and TikTok that show you&rsquo;re busy</li>
+          <li>Monthly report on calls, leads, reviews and rankings</li>
+        </ul>
+        <a class="btn btn-blue" href="https://cal.com/ken-hamilton-oyie6x/30min">Book a call for pricing</a>
+      </div>
+      <div class="pkg">
+        <span class="lvl">Level 3</span>
+        <h3>Market plus Ads</h3>
+        <p class="tagline">Reach homeowners before they even start searching.</p>
+        <p class="plus">Everything in Market, plus:</p>
+        <ul class="checks">
+          <li><strong>Meta ads creative:</strong> ads written and designed for your trade and area</li>
+          <li><strong>Ad management</strong> on Facebook and Instagram, targeted to your service area and improved every month</li>
+          <li>Ad results in your monthly report, including cost per lead</li>
+        </ul>
+        <p class="adnote">Ad spend is paid directly to Meta.</p>
+        <a class="btn btn-line" href="https://cal.com/ken-hamilton-oyie6x/30min">Book a call for pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Add-ons</span>
+      <h2>Add to any package.</h2>
+    </div>
+    <div class="addons">
+      <div class="addon">
+        <span class="lbl">Website chat</span>
+        <h3>Conversion Bot</h3>
+        <p>A chat assistant on your website that turns visitors into booked estimates, day or night.</p>
+        <ul class="checks">
+          <li>Trained on your website and your own materials</li>
+          <li>Answers questions 24/7 in plain language</li>
+          <li>Asks your qualifying questions: job, timeline, budget</li>
+          <li>Quotes prices only with your permission</li>
+          <li>Books appointments and estimates on your calendar</li>
+          <li>Sends you every lead with the full conversation</li>
+        </ul>
+      </div>
+      <div class="addon">
+        <span class="lbl">Phone answering</span>
+        <h3>AI Voice Agent</h3>
+        <p>Answers every call 24/7, even while you&rsquo;re up on a roof, so no job goes to voicemail.</p>
+        <ul class="checks">
+          <li>Trained on your website and your own materials</li>
+          <li>Multiple natural-sounding voices to choose from</li>
+          <li>Qualifies the caller and the job before it reaches you</li>
+          <li>Quotes prices only with your permission</li>
+          <li>Books appointments and estimates on your calendar</li>
+          <li>Sends you a summary of every call</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band paper" id="compare">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Compare packages</span>
+      <h2>What is in each package.</h2>
+    </div>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col">Hometown<small>Level 1</small></th><th scope="col" class="mid">Market<small>Level 2</small></th><th scope="col">Market plus Ads<small>Level 3</small></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Website pages</th><td class="txt">About 14</td><td class="txt mid">About 50</td><td class="txt">About 50</td></tr>
+          <tr><th scope="row">AI Discoverability (ChatGPT, Gemini, Claude)</th><td class="yes" aria-label="Included">&#10003;</td><td class="mid yes" aria-label="Included">&#10003;</td><td class="yes" aria-label="Included">&#10003;</td></tr>
+          <tr><th scope="row">Lead-qualifying quiz and instant lead alerts</th><td class="yes" aria-label="Included">&#10003;</td><td class="mid yes" aria-label="Included">&#10003;</td><td class="yes" aria-label="Included">&#10003;</td></tr>
+          <tr><th scope="row">Calendar booking</th><td class="yes" aria-label="Included">&#10003;</td><td class="mid yes" aria-label="Included">&#10003;</td><td class="yes" aria-label="Included">&#10003;</td></tr>
+          <tr><th scope="row">Speed to Lead and Missed Call Texting</th><td class="no" aria-label="Not included">&#10005;</td><td class="mid yes" aria-label="Included">&#10003;</td><td class="yes" aria-label="Included">&#10003;</td></tr>
+          <tr><th scope="row">Appointment reminder sequences</th><td class="no" aria-label="Not included">&#10005;</td><td class="mid yes" aria-label="Included">&#10003;</td><td class="yes" aria-label="Included">&#10003;</td></tr>
+          <tr><th scope="row">Hosting, updates and security</th><td class="yes" aria-label="Included">&#10003;</td><td class="mid yes" aria-label="Included">&#10003;</td><td class="yes" aria-label="Included">&#10003;</td></tr>
+          <tr><th scope="row">Google reviews and profile management</th><td class="yes" aria-label="Included">&#10003;</td><td class="mid yes" aria-label="Included">&#10003;</td><td class="yes" aria-label="Included">&#10003;</td></tr>
+          <tr><th scope="row">Ongoing SEO</th><td class="no" aria-label="Not included">&#10005;</td><td class="mid yes" aria-label="Included">&#10003;</td><td class="yes" aria-label="Included">&#10003;</td></tr>
+          <tr><th scope="row">Social media posts (Facebook, Instagram, X, TikTok)</th><td class="no" aria-label="Not included">&#10005;</td><td class="mid yes" aria-label="Included">&#10003;</td><td class="yes" aria-label="Included">&#10003;</td></tr>
+          <tr><th scope="row">Monthly report</th><td class="no" aria-label="Not included">&#10005;</td><td class="mid yes" aria-label="Included">&#10003;</td><td class="yes" aria-label="Included">&#10003;</td></tr>
+          <tr><th scope="row">Meta ads creative and ad management</th><td class="no" aria-label="Not included">&#10005;</td><td class="mid no" aria-label="Not included">&#10005;</td><td class="yes" aria-label="Included">&#10003;</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">How we get started</span>
+      <h2>Four steps from first call to live.</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Free review</h3><p>A report on your Maps ranking and your website.</p></div>
+      <div class="step"><h3>Pick a package</h3><p>On a short call, we choose what to do first.</p></div>
+      <div class="step"><h3>We build it</h3><p>You approve everything before it goes live.</p></div>
+      <div class="step"><h3>We run it</h3><p>Every month we keep it active and report back.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band paper">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Good to know</span>
+      <h2>The fine print, in plain English.</h2>
+    </div>
+    <ul class="checks gtk">
+      <li>Review requests go to every customer, not just happy ones, to stay within Google&rsquo;s rules.</li>
+      <li>No one can guarantee Google rankings, and we don&rsquo;t. We report on calls, leads and booked jobs.</li>
+      <li>You own your website content, domain and Google profile.</li>
+      <li>We never ask for your passwords. You add us as a manager on your accounts.</li>
+      <li>Meta bills ad spend to your card. It&rsquo;s separate from our fee.</li>
+    </ul>
+  </div>
+</section>
+<section class="band dark cta">
+  <div class="wrap">
+    <h2>See what you are leaving on the table.</h2>
+    <p class="lead">Tell me your trade and your town. Before we talk, I will look at your website, your Google profile and who is beating you in your area, and walk you through it on the call.</p>
+    <div class="btns">
+      <a class="btn btn-blue" href="contact.html">Get your free review</a>
+      <a class="btn btn-line" href="https://cal.com/ken-hamilton-oyie6x/30min">Book a call now</a>
+    </div>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#1663D8"/>
+<path d="M9 16a7 7 0 1 1 2.6 5.4" fill="none" stroke="#57C4F5" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M14.6 14.3v3.4l3-1.7z" fill="#fff"/><circle cx="9" cy="16" r="2.3" fill="#fff"/></svg>Yeltis</a>
+        <p>Websites, Google profiles, ads and social for high-ticket home service companies.</p>
+      </div>
+      <div class="foot-links">
+        <a href="websites.html">Websites</a>
+        <a href="google-profile.html">Google Profile</a>
+        <a href="ads-social.html">Ads &amp; Social</a>
+        <a href="packages.html">Packages</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://cal.com/ken-hamilton-oyie6x/30min">Book a call</a>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>&copy; 2026 Yeltis &middot; Grapevine, Texas</span>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
