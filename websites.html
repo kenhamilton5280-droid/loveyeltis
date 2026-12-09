@@ -22,41 +22,31 @@
 </header>
 
 <style>
-.pgrid{display:grid;grid-template-columns:.95fr repeat(5,minmax(0,1fr));gap:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 14px;box-shadow:var(--shadow)}
-.pg-h{font-size:11px;font-weight:600;color:var(--body);text-align:center;padding-bottom:4px;white-space:nowrap;letter-spacing:-.01em}
-.pg-r{font-size:12.5px;font-weight:600;display:flex;align-items:center;padding-right:4px;line-height:1.2}
-.pg-cell{aspect-ratio:4/5;border-radius:6px;background:var(--card);border:1px solid color-mix(in srgb,var(--blue) 28%,var(--line));
   box-shadow:0 4px 10px -6px rgba(7,27,51,.35);overflow:hidden;display:flex;flex-direction:column;gap:3px;padding-bottom:4px;
   animation:pop .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
-.pg-cell span{display:block;flex:none}
-.pc-nav{height:7px;background:#071B33;display:flex!important;align-items:center;gap:2px;padding:0 3px}
-.pc-nav b{width:5px;height:3px;border-radius:1px;background:#57C4F5;margin-right:auto}
-.pc-nav em{width:5px;height:1.5px;background:#7FA3C8}
-.pc-hero{height:36%;position:relative;overflow:hidden}
-.pc-hero.h0{background:linear-gradient(180deg,#9fd9f7,#57C4F5 60%,#3b8fd0)}
-.pc-hero.h1{background:linear-gradient(180deg,#B9E3FA,#7ec3ea 60%,#4a9bd6)}
-.pc-hero.h2{background:linear-gradient(180deg,#4b5f7d,#6c7f9c 55%,#8796ad)}
-.pc-hero.h3{background:linear-gradient(180deg,#a9dcf6,#6fb7e6 60%,#2f78c4)}
-.pc-hero.h4{background:linear-gradient(180deg,#cfe9fb,#93caf0 60%,#5a9fd8)}
-.pc-roof{position:absolute;left:22%;right:22%;bottom:34%;height:40%;background:#0E2E52;clip-path:polygon(50% 0,100% 75%,100% 100%,0 100%,0 75%)}
-.pc-house{position:absolute;left:28%;right:28%;bottom:0;height:36%;background:#F4F8FE}
-.pc-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:#4d8f3f}
-.pc-h{height:3px;width:72%;margin:2px 4px 0;border-radius:2px;background:var(--ink)}
-.pc-t{height:2px;width:84%;margin:0 4px;border-radius:2px;background:color-mix(in srgb,var(--body) 55%,transparent)}
-.pc-t.s{width:58%}
-.pc-btn{height:5px;width:36%;margin:1px 4px;border-radius:3px;background:var(--blue)}
-.pc-cards{display:grid!important;grid-template-columns:repeat(3,1fr);gap:2px;margin:auto 4px 0}
-.pc-cards u{height:7px;border-radius:2px;background:color-mix(in srgb,var(--blue) 14%,var(--card));border:1px solid color-mix(in srgb,var(--blue) 25%,var(--line))}
 @keyframes pop{from{opacity:0;transform:translateY(6px) scale(.9)}to{opacity:1;transform:none}}
-@media(max-width:520px){.pgrid{padding:12px 10px;gap:4px}.pg-h{font-size:9.5px;letter-spacing:-.02em}.pg-r{font-size:11px}}
 .tiers .card{display:flex;flex-direction:column}
 .tiers .tier-k{font-weight:600;color:var(--blue);font-size:15px}
 .tiers h3{font-size:26px;margin:6px 0 12px}
 .tiers .checks{margin-top:20px}
 .tiers .feat{border:2px solid var(--blue);box-shadow:var(--shadow)}
-.market{margin-top:36px;align-items:center}
-.market h3{font-size:24px;margin-bottom:12px}
-.market p{color:var(--body)}
+.samples-head{margin-top:56px;max-width:720px}
+.samples-head h3{font-size:26px;margin-bottom:8px}
+.samples-head p{color:var(--body)}
+.samples{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}
+.samples figure{margin:0}
+.sample-site{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .15s ease}
+.sample-site:hover{transform:translateY(-4px)}
+.sample-site:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.sample-site img{display:block;width:100%;height:auto}
+.browser{display:flex;align-items:center;gap:12px;padding:9px 12px;background:#EEF2F7;border-bottom:1px solid var(--line)}
+.browser .dots{display:flex;gap:5px}
+.browser .dots i{width:9px;height:9px;border-radius:50%;background:#CBD5E1;display:block}
+.browser .url{flex:1;background:#fff;border-radius:6px;padding:3px 10px;font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.samples figcaption{margin-top:12px;color:var(--body);font-size:15px}
+.samples figcaption b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+.samples figcaption a{color:var(--blue);font-weight:600;white-space:nowrap}
+@media(max-width:760px){.samples{grid-template-columns:1fr}}
 .flow{display:grid;gap:12px}
 .qa{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .qa small{display:block;color:var(--mute);font-size:13px;margin-bottom:6px}
@@ -186,14 +176,25 @@
         </ul>
       </div>
     </div>
-    <div class="grid2 market">
-      <div>
-        <h3>What 50 pages looks like</h3>
-        <p>One page for every service in every town you work. A homeowner searching "storm damage Bedford" lands on a page about exactly that, not your homepage, and AI search tools get a clear answer about what you do and where.</p>
-      </div>
-      <div><div class="pgrid" role="img" aria-label="Example 50-page site map: five services across five cities"><div class="pg-c"></div><div class="pg-h">Southlake</div><div class="pg-h">Keller</div><div class="pg-h">Grapevine</div><div class="pg-h">Colleyville</div><div class="pg-h">Bedford</div><div class="pg-r">New roof</div><div class="pg-cell" style="--d:0ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h0"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:35ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h0"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:70ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h0"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:105ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h0"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:140ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h0"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-r">Roof repair</div><div class="pg-cell" style="--d:175ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h1"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:210ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h1"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:245ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h1"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:280ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h1"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:315ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h1"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-r">Storm damage</div><div class="pg-cell" style="--d:350ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h2"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:385ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h2"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:420ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h2"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:455ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h2"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:490ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h2"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-r">Gutters</div><div class="pg-cell" style="--d:525ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h3"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:560ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h3"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:595ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h3"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:630ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h3"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:665ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h3"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-r">Siding</div><div class="pg-cell" style="--d:700ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h4"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:735ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h4"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:770ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h4"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:805ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h4"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div><div class="pg-cell" style="--d:840ms"><span class="pc-nav"><b></b><em></em><em></em></span><span class="pc-hero h4"><span class="pc-roof"></span><span class="pc-house"></span></span><span class="pc-h"></span><span class="pc-t"></span><span class="pc-t s"></span><span class="pc-btn"></span><span class="pc-cards"><u></u><u></u><u></u></span></div></div>
-        <p class="sample">Example: a 50-page site for a roofer, five services in five towns</p>
-      </div>
+    <div class="samples-head">
+      <h3>See a sample site</h3>
+      <p>Click either one to open a live sample in a new tab. Both are made-up businesses, built the same way I build yours.</p>
+    </div>
+    <div class="samples">
+      <figure>
+        <a class="sample-site" href="https://lantern-oak-painting.yeltis.workers.dev/" target="_blank" rel="noopener">
+          <span class="browser" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">Sample: Lantern Oak Painting</span></span>
+          <img src="sample-hometown.jpg" width="1100" height="726" loading="lazy" alt="Homepage of the Lantern Oak Painting sample site, a Hometown Site for a painter in Grapevine, Texas">
+        </a>
+        <figcaption><b>Hometown Site sample</b>About 14 pages for a painter in Grapevine. <a href="https://lantern-oak-painting.yeltis.workers.dev/" target="_blank" rel="noopener">Open the site &rarr;</a></figcaption>
+      </figure>
+      <figure>
+        <a class="sample-site" href="https://wren-hollow-hvac.yeltis.workers.dev/" target="_blank" rel="noopener">
+          <span class="browser" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">Sample: Wren Hollow Heating &amp; Air</span></span>
+          <img src="sample-market.jpg" width="1100" height="726" loading="lazy" alt="Homepage of the Wren Hollow Heating and Air sample site, a Market Site for an HVAC company in Keller, Texas">
+        </a>
+        <figcaption><b>Market Site sample</b>About 50 pages for an HVAC company in Keller and the towns around it. <a href="https://wren-hollow-hvac.yeltis.workers.dev/" target="_blank" rel="noopener">Open the site &rarr;</a></figcaption>
+      </figure>
     </div>
   </div>
 </section>
