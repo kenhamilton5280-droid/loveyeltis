@@ -51,20 +51,47 @@
     }
   }
 
+  var PLANS = {
+    hometown: ['Hometown', '$197/mo', 'https://buy.stripe.com/aFaeVdh1s0Zc6SE2p7ebu0e', 197],
+    market: ['Market', '$497/mo', 'https://buy.stripe.com/dRm4gz9z0fU62Co3tbebu0f', 497],
+    market_ads: ['Market plus Ads', '$997/mo', 'https://buy.stripe.com/14AaEX7qSeQ2el67Jrebu0g', 997],
+    chat_bot: ['Conversion Bot', '$97/mo', 'https://buy.stripe.com/3cI00j26y37k1ykbZHebu0h', 97],
+    voice_agent: ['AI Voice Agent', '$197/mo', 'https://buy.stripe.com/dRmcN5fXo23g6SE5Bjebu0i', 197]
+  };
+  var TOKEN = /\[\[(QUIZ|PACKAGES|SIGNUP|BUY:([a-z_]+))\]\]/g;
+
+  function checkout(e, plan) {
+    e.preventDefault();
+    if (window.twq) twq('event', 'tw-rngjt-rngt9', { value: plan[3], currency: 'USD' });
+    if (window.fbq) fbq('track', 'InitiateCheckout', { value: plan[3], currency: 'USD' });
+    setTimeout(function () { location.href = plan[2]; }, 300);
+  }
+
   function bubble(role, text) {
     var wrap = document.createElement('div');
     wrap.className = 'yc-msg yc-' + role;
-    var quiz = /\[\[QUIZ\]\]/.test(text), pk = /\[\[PACKAGES\]\]/.test(text);
-    var clean = text.replace(/\[\[(QUIZ|PACKAGES)\]\]/g, '').trim();
+    var tokens = [], m;
+    if (role === 'assistant') { TOKEN.lastIndex = 0; while ((m = TOKEN.exec(text))) tokens.push(m[2] ? 'BUY:' + m[2] : (m[1] === 'PACKAGES' ? 'SIGNUP' : m[1])); }
+    var clean = text.replace(TOKEN, '').trim();
     if (clean) { var p = document.createElement('p'); p.textContent = clean; wrap.appendChild(p); }
-    if (role === 'assistant' && quiz) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'yc-cta';
-      b.textContent = 'Start my free review'; b.addEventListener('click', goQuiz); wrap.appendChild(b);
-    }
-    if (role === 'assistant' && pk) {
-      var a = document.createElement('a'); a.className = 'yc-cta yc-cta-line'; a.href = 'packages.html';
-      a.textContent = 'See packages and pricing'; wrap.appendChild(a);
-    }
+    var seen = {}, row = document.createElement('div'); row.className = 'yc-ctas';
+    tokens.forEach(function (t) {
+      if (seen[t]) return; seen[t] = 1;
+      var el;
+      if (t === 'QUIZ') {
+        el = document.createElement('button'); el.type = 'button'; el.textContent = 'Start my free review';
+        el.addEventListener('click', goQuiz);
+      } else if (t === 'SIGNUP') {
+        el = document.createElement('a'); el.href = 'packages.html#packages'; el.textContent = 'See plans and sign up';
+      } else {
+        var plan = PLANS[t.slice(4)]; if (!plan) return;
+        el = document.createElement('a'); el.href = plan[2]; el.textContent = 'Sign up for ' + plan[0] + ', ' + plan[1];
+        el.addEventListener('click', function (e) { checkout(e, plan); });
+      }
+      el.className = 'yc-cta' + (t === 'QUIZ' && tokens.length > 1 ? ' yc-cta-line' : '');
+      row.appendChild(el);
+    });
+    if (row.children.length) wrap.appendChild(row);
     log.appendChild(wrap);
     log.scrollTop = log.scrollHeight;
     return wrap;

@@ -278,3 +278,4 @@ details p{padding:0 0 20px;color:var(--body);max-width:68ch}
 .yc.is-open .yc-nudge{display:none}
 @keyframes yc-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.yc-nudge{animation:none}}
+.yc-ctas{display:flex;flex-wrap:wrap;gap:8px}
