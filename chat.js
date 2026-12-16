@@ -4,7 +4,9 @@
   var QUIZ = 'contact.html#quiz';
   var STORE = 'yeltisChat';
   var GREETING = "Hi, I'm the Yeltis assistant. I can answer questions about websites, Google reviews, ads and pricing. What kind of home service business do you run?";
-  var CHIPS = ['What do you offer?', 'How much does it cost?', 'Get my free review'];
+  var CHIPS = ['How can you get me more jobs?', 'What do you do?', 'Get my free review'];
+  var NUDGE = 'Have a question, or want to see how we can bring you more booked jobs? Ask me.';
+  var NUDGE_DELAY = (window.__ycDelay || 20000);
 
   var state = { messages: [], open: false };
   try { var saved = JSON.parse(sessionStorage.getItem(STORE) || 'null'); if (saved && Array.isArray(saved.messages)) state = saved; } catch (e) {}
@@ -16,6 +18,7 @@
   var root = document.createElement('div');
   root.className = 'yc';
   root.innerHTML =
+    '<div class="yc-nudge" hidden><button class="yc-nudge-text" type="button"></button><button class="yc-nudge-x" type="button" aria-label="Dismiss">' + x + '</button></div>' +
     '<button class="yc-fab" type="button" aria-label="Chat with Yeltis" aria-expanded="false">' + ico + '</button>' +
     '<section class="yc-panel" role="dialog" aria-label="Yeltis assistant" hidden>' +
       '<header class="yc-head"><div><strong>Yeltis assistant</strong><span>Usually answers in seconds</span></div>' +
@@ -123,6 +126,21 @@
   root.querySelector('.yc-close').addEventListener('click', function () { setOpen(false); fab.focus(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state.open) { setOpen(false); fab.focus(); } });
   form.addEventListener('submit', function (e) { e.preventDefault(); var v = input.value; input.value = ''; ask(v); });
+
+  var nudge = root.querySelector('.yc-nudge');
+  nudge.querySelector('.yc-nudge-text').textContent = NUDGE;
+  function hideNudge() { nudge.hidden = true; }
+  nudge.querySelector('.yc-nudge-text').addEventListener('click', function () { hideNudge(); setOpen(true); });
+  nudge.querySelector('.yc-nudge-x').addEventListener('click', hideNudge);
+  fab.addEventListener('click', hideNudge);
+  var nudged = false; try { nudged = sessionStorage.getItem('yeltisNudge') === '1'; } catch (e) {}
+  if (!nudged && !onContact() && !state.messages.length) {
+    setTimeout(function () {
+      if (state.open || state.messages.length) return;
+      try { sessionStorage.setItem('yeltisNudge', '1'); } catch (e) {}
+      nudge.hidden = false;
+    }, NUDGE_DELAY);
+  }
 
   render();
   if (state.open) setOpen(true);

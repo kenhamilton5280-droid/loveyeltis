@@ -270,3 +270,11 @@ details p{padding:0 0 20px;color:var(--body);max-width:68ch}
   .yc-panel{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;border-radius:0;border:0}
 }
 @media (prefers-reduced-motion:reduce){.yc-typing span{animation:none}.yc-fab{transition:none}}
+.yc-nudge{position:absolute;right:0;bottom:74px;width:260px;display:flex;align-items:flex-start;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px 8px 12px 14px;animation:yc-in .25s ease-out}
+.yc-nudge[hidden]{display:none}
+.yc-nudge-text{flex:1;background:none;border:0;padding:0;text-align:left;font:500 14.5px/1.45 var(--text);color:var(--ink);cursor:pointer}
+.yc-nudge-x{background:none;border:0;color:var(--mute);cursor:pointer;padding:2px;display:grid;place-items:center}
+.yc-nudge-x svg{width:16px;height:16px}
+.yc.is-open .yc-nudge{display:none}
+@keyframes yc-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.yc-nudge{animation:none}}
