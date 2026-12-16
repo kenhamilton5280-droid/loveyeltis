@@ -111,17 +111,21 @@ module.exports = async (req, res) => {
   if (!key) return res.status(500).json({ error: 'Chat is not configured yet.' });
 
   try {
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: MODEL, max_tokens: 350, system: SYSTEM, messages }),
-    });
-    if (!r.ok) {
-      console.error('Anthropic error', r.status, await r.text());
-      return res.status(502).json({ error: 'The assistant is unavailable right now.' });
+    let reply = '';
+    for (let attempt = 0; attempt < 2 && !reply; attempt++) {
+      const r = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
+        body: JSON.stringify({ model: MODEL, max_tokens: 1024, system: SYSTEM, messages }),
+      });
+      if (!r.ok) {
+        console.error('Anthropic error', r.status, await r.text());
+        return res.status(502).json({ error: 'The assistant is unavailable right now.' });
+      }
+      const data = await r.json();
+      reply = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('').trim();
+      if (!reply) console.warn('Empty reply', data.stop_reason, (data.content || []).map(b => b.type).join(','));
     }
-    const data = await r.json();
-    const reply = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('').trim();
     return res.status(200).json({ reply: reply || "Sorry, I didn't catch that. Could you rephrase?" });
   } catch (e) {
     console.error(e);
