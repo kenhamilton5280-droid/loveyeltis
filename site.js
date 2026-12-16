@@ -58,7 +58,7 @@
         .then(r => { if (!r.ok) throw new Error();
           try { if (window.fbq) fbq('track', 'Lead'); } catch (e) {} /* Meta Pixel: form really went through */
           if (window.twq) twq('event', 'tw-rngjt-rngt4', {}); /* X: Free Review Request */
-          quiz.innerHTML = '<div class="done"><h3>Got it, ' + String(d.name || '').split(' ')[0].replace(/[<>&"]/g, '') + '.</h3>' +
+          quiz.innerHTML = '<div class="done" data-clarity-mask="true"><h3>Got it, ' + String(d.name || '').split(' ')[0].replace(/[<>&"]/g, '') + '.</h3>' +
             '<p>I will look at your site and your Google profile before we talk. Grab a time below and we can go through what I find.</p>' +
             '<a class="btn btn-blue" href="' + CAL + '">Pick a time for a call</a></div>';
         })

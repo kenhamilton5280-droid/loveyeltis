@@ -23,7 +23,7 @@
     '<section class="yc-panel" role="dialog" aria-label="Yeltis assistant" hidden>' +
       '<header class="yc-head"><div><strong>Yeltis assistant</strong><span>Usually answers in seconds</span></div>' +
       '<button class="yc-close" type="button" aria-label="Close chat">' + x + '</button></header>' +
-      '<div class="yc-log" aria-live="polite"></div>' +
+      '<div class="yc-log" data-clarity-mask="true" aria-live="polite"></div>' +
       '<div class="yc-chips"></div>' +
       '<form class="yc-form"><label class="sr-only" for="yc-in">Your message</label>' +
       '<input id="yc-in" type="text" maxlength="600" autocomplete="off" placeholder="Type your question">' +
