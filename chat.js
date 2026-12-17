@@ -38,13 +38,14 @@
       send = root.querySelector('.yc-send');
   var busy = false;
 
-  function onContact() { return !!document.getElementById('quiz'); }
+  function quizEl() { return document.getElementById('heroQuiz') || document.getElementById('quiz'); }
+  function onContact() { return !!quizEl(); }
 
   function goQuiz() {
     if (window.fbq) fbq('trackCustom', 'ChatQuizClick');
     if (onContact()) {
       setOpen(false);
-      document.getElementById('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      quizEl().scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else {
       state.open = false; save();
       location.href = QUIZ;
@@ -161,7 +162,7 @@
   nudge.querySelector('.yc-nudge-x').addEventListener('click', hideNudge);
   fab.addEventListener('click', hideNudge);
   var nudged = false; try { nudged = sessionStorage.getItem('yeltisNudge') === '1'; } catch (e) {}
-  if (!nudged && !onContact() && !state.messages.length) {
+  if (!nudged && !document.getElementById('quiz') && !state.messages.length) {
     setTimeout(function () {
       if (state.open || state.messages.length) return;
       try { sessionStorage.setItem('yeltisNudge', '1'); } catch (e) {}
