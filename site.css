@@ -283,9 +283,9 @@ details p{padding:0 0 20px;color:var(--body);max-width:68ch}
 /* homepage hero: free report with the quiz built in */
 .hero-a{padding-top:clamp(24px,3vw,44px)}
 @media(min-width:901px){.hero-a .hero-grid{grid-template-columns:1.2fr .8fr;gap:clamp(36px,4vw,56px);align-items:start}.ha-visual{margin-top:40px}}
-.tagline{display:inline-block;max-width:100%;background:color-mix(in srgb,var(--blue) 10%,var(--bg));color:var(--blue2);font-weight:700;font-size:14.5px;padding:7px 14px;border-radius:999px;margin-bottom:18px}
-:root[data-theme=dark] .tagline{color:var(--sky)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tagline{color:var(--sky)}}
+.hero-a .tagline{display:inline-block;max-width:100%;background:color-mix(in srgb,var(--blue) 10%,var(--bg));color:var(--blue2);font-weight:700;font-size:14.5px;padding:7px 14px;border-radius:999px;margin-bottom:18px}
+:root[data-theme=dark] .hero-a .tagline{color:var(--sky)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero-a .tagline{color:var(--sky)}}
 .hero-a h1{font-size:clamp(36px,4.4vw,54px)}
 .hero-a .lead{font-size:18px;margin-top:14px}
 .hero-a .lead{max-width:56ch}
@@ -326,3 +326,14 @@ details p{padding:0 0 20px;color:var(--body);max-width:68ch}
 .ir-ico{flex:none;width:40px;height:40px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--blue)}
 .inreport-grid p{font-size:14.5px;color:var(--body);line-height:1.45}
 .inreport-grid b{display:block;font-size:16px;color:var(--ink);margin-bottom:2px}
+
+/* related pages + contextual links */
+.related h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:22px}
+.rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.rel a{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 44px 20px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;transition:border-color .15s,transform .15s}
+.rel a:hover{border-color:var(--blue);transform:translateY(-2px)}
+.rel b{font-size:17px;color:var(--ink)}
+.rel span{font-size:15px;color:var(--body);line-height:1.45}
+.rel i{position:absolute;right:18px;top:20px;font-style:normal;color:var(--blue);font-weight:700}
+.svc-more{margin-top:26px;text-align:center;color:var(--body)}
+.svc-more a,.pk-hero .lead a{color:var(--blue);font-weight:600}
