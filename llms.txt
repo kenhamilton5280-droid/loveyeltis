@@ -15,9 +15,9 @@ Free offer: a free review with a written report (Google Maps heat map, top 5 Goo
 ## Packages (monthly, month to month)
 
 - [Hometown](https://www.yeltis.com/packages.html): $197/mo. About 14-page website, AI discoverability, quiz and lead alerts, Google reviews and profile management, hosting.
-- [Market](https://www.yeltis.com/packages.html): $497/mo. Everything in Hometown plus an about 50-page Market Site, ongoing SEO, social posts and a monthly report.
+- [Market](https://www.yeltis.com/packages.html): $497/mo. Everything in Hometown plus an about 50-page Market Site, the Conversion Bot (website chat), ongoing SEO, social posts and a monthly report.
 - [Market plus Ads](https://www.yeltis.com/packages.html): $997/mo plus ad spend paid directly to Meta. Everything in Market plus Meta ads creative and management.
-- Add-ons: Conversion Bot (website chat) $97/mo; AI Voice Agent $197/mo including 200 minutes, then $0.25 per minute.
+- Add-ons: Conversion Bot (website chat) $97/mo for Hometown, included with Market and Market plus Ads; AI Voice Agent $197/mo including 200 minutes, then $0.25 per minute.
 - No fee for the website build. Cancelling within the first 6 months and keeping the website: $1,500 (Hometown Site) or $3,000 (Market Site).
 
 ## Policies

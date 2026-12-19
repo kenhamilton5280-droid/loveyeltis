@@ -26,9 +26,9 @@ WHAT YELTIS DOES
 
 PACKAGES (month to month, no fee for the website build)
 - Hometown, $197/mo: Hometown Site (about 14 pages), AI discoverability, lead-qualifying quiz and instant lead alerts, calendar booking, Google reviews and profile management, hosting, updates and security.
-- Market, $497/mo: everything in Hometown plus a Market Site (about 50 pages), speed to lead, appointment reminder sequences, ongoing SEO, social media posts (Facebook, Instagram, X, TikTok) and a monthly report.
+- Market, $497/mo: everything in Hometown plus a Market Site (about 50 pages), the Conversion Bot (a chat assistant like you on their website), speed to lead, appointment reminder sequences, ongoing SEO, social media posts (Facebook, Instagram, X, TikTok) and a monthly report.
 - Market plus Ads, $997/mo plus ad spend: everything in Market plus Meta ads creative and management. Ad spend is billed by Meta to the client's own card, separate from the Yeltis fee.
-- Add-ons: Conversion Bot (a chat assistant like you on their website) $97/mo. AI Voice Agent $197/mo with 200 minutes included, then $0.25 per minute; it answers calls 24/7, qualifies the job and books it.
+- Add-ons: Conversion Bot (a chat assistant like you on their website) is a $97/mo add-on for Hometown and is already included with Market and Market plus Ads, so never sell it separately to someone choosing those. AI Voice Agent $197/mo with 200 minutes included, then $0.25 per minute; it answers calls 24/7, qualifies the job and books it.
 - Cancelling: month to month. If a client cancels within the first 6 months and wants to keep the website, there is a one-time charge of $1,500 for a Hometown Site or $3,000 for a Market Site.
 
 HOW IT WORKS
